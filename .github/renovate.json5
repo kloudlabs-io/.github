@@ -1,0 +1,18 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['github>kloudlabs-io/renovate-config'],
+  'pre-commit': {
+    enabled: true,
+  },
+  customManagers: [
+    {
+      // Tool versions pinned in workflow env vars and input defaults, each
+      // annotated with a `# renovate: datasource=... depName=...` comment
+      customType: 'regex',
+      managerFilePatterns: ['/^\\.github/workflows/[^/]+\\.ya?ml$/'],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Za-z_-]+:\\s*"?(?<currentValue>[^"\\s]+)"?',
+      ],
+    },
+  ],
+}
