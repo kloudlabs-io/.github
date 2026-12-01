@@ -21,7 +21,7 @@ on:
         description: Terraform version for pre-commit and `terraform test`
         type: string
         # renovate: datasource=github-releases depName=hashicorp/terraform
-        default: "1.17.1"
+        default: "1.17.2"
 
 permissions: {}
 
